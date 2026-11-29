@@ -115,6 +115,26 @@
                 <os_arch_option>-m32</os_arch_option>
                 <lib_name>libArthasJniLibrary-x86.dll</lib_name>
             </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>native-maven-plugin</artifactId>
+                        <version>1.0-alpha-11</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <linkerStartOptions>
+                                <linkerStartOption>-m32</linkerStartOption>
+                                <linkerStartOption>-fpic</linkerStartOption>
+                                <linkerStartOption>-shared</linkerStartOption>
+                                <linkerStartOption>-o</linkerStartOption>
+                                <linkerStartOption>-static-libstdc++</linkerStartOption>
+                                <linkerStartOption>-static</linkerStartOption>
+                            </linkerStartOptions>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
         </profile>
         <profile>
             <id>windows-amd64</id>
