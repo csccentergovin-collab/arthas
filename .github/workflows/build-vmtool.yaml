@@ -71,12 +71,12 @@ jobs:
       - name: Select 32-bit MinGW compiler
         shell: pwsh
         run: |
-          $mingw32 = "C:\\msys64\\mingw32\\bin"
-          if (!(Test-Path "$mingw32\\g++.exe")) { throw "32-bit MinGW g++ not found at $mingw32" }
+          $mingw32 = "C:\msys64\mingw32\bin"
+          if (!(Test-Path "$mingw32\g++.exe")) { throw "32-bit MinGW g++ not found at $mingw32" }
           Add-Content -Path $env:GITHUB_PATH -Value $mingw32
           $env:PATH = "$mingw32;$env:PATH"
           where.exe g++
-          $target = (& "$mingw32\\g++.exe" -dumpmachine).Trim()
+          $target = (& "$mingw32\g++.exe" -dumpmachine).Trim()
           Write-Host "MinGW target: $target"
           if ($target -notlike "i686-*-mingw32*") { throw "Expected 32-bit MinGW compiler, got $target" }
       - name: Verify 32-bit build tools
