@@ -2,6 +2,11 @@ name: build vmtool
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - build-vmtool-win32
+    paths-ignore:
+      - 'lib/**'
 
 jobs:
   build-linux-x64:
