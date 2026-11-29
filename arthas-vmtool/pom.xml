@@ -130,6 +130,7 @@
                                 <linkerStartOption>-o</linkerStartOption>
                                 <linkerStartOption>-static-libstdc++</linkerStartOption>
                                 <linkerStartOption>-static</linkerStartOption>
+                                <linkerStartOption>-Wl,--kill-at</linkerStartOption>
                             </linkerStartOptions>
                         </configuration>
                     </plugin>
