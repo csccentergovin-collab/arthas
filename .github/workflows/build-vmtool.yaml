@@ -103,6 +103,14 @@ jobs:
         run: |
           $dll = "arthas-vmtool/target/libArthasJniLibrary-x86.dll"
           if (!(Test-Path $dll)) { throw "32-bit DLL was not produced: $dll" }
+      - name: Inspect DLL exports and dependencies
+        shell: pwsh
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
+        run: |
+          $objdump = Join-Path $env:MSYS2_LOCATION "mingw32\bin\objdump.exe"
+          if (!(Test-Path $objdump)) { throw "objdump not found: $objdump" }
+          & $objdump -p "arthas-vmtool/target/libArthasJniLibrary-x86.dll" | Select-String -Pattern "Java_arthas_VmTool|DLL Name|Export Address Table|Name Pointer Table"
       - uses: actions/upload-artifact@v4
         with:
           name: lib-windows-x86
